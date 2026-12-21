@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Мой прогресс{% endblock %}
+{% block content %}
+<h1>Мой прогресс</h1>
+<p class="muted">Сверху — слова, в которых больше всего ошибок.</p>
+<ul class="rows">
+  {% for item in items %}
+    <li><a href="{{ item.word.get_absolute_url }}">
+      <strong>{{ item.word.term }}</strong>
+      <span>верно: {{ item.correct }} · ошибок: {{ item.wrong }}</span>
+      <span><progress max="100" value="{{ item.accuracy }}"></progress> {{ item.accuracy }}%</span>
+    </a></li>
+  {% empty %}<li class="empty">Пройдите тренировку в любом <a href="{% url 'words:dictionary_list' %}">словарике</a>.</li>{% endfor %}
+</ul>
+{% endblock %}

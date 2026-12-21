@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Тренировка — {{ dictionary }}{% endblock %}
+{% block content %}
+<section class="center">
+  <p><a href="{{ dictionary.get_absolute_url }}">← {{ dictionary }}</a></p>
+  <h1>Тренировка</h1>
+  {% if result %}
+    <p class="message {% if not result.is_correct %}bad{% endif %}" role="status">
+      {% if result.is_correct %}Верно!{% else %}Неверно.{% endif %}
+      {{ result.word.term }} — {{ result.word.translation }}
+    </p>
+  {% endif %}
+  {% if word %}
+    <p class="muted">Как переводится слово?</p>
+    <p class="term" lang="{{ dictionary.language.code }}">{{ word.term }}</p>
+    <form method="post" class="options">
+      {% csrf_token %}
+      <input type="hidden" name="word" value="{{ word.pk }}">
+      {% for option in options %}<button class="btn ghost" name="answer" value="{{ option }}">{{ option }}</button>{% endfor %}
+    </form>
+    {% if not user.is_authenticated %}<p class="muted"><a href="{% url 'login' %}?next={{ request.path }}">Войдите</a>, чтобы сохранять прогресс.</p>{% endif %}
+  {% else %}
+    <p class="empty">Для тренировки нужно хотя бы два слова с разными переводами.</p>
+  {% endif %}
+</section>
+{% endblock %}

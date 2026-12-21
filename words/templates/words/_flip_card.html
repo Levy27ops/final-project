@@ -1,0 +1,17 @@
+<div class="flip" tabindex="0" role="button" aria-label="Перевернуть карточку">
+  <div class="flip-inner">
+    <div class="face front">
+      <span class="tag">{{ word.dictionary.language }}</span>
+      <strong lang="{{ word.dictionary.language.code }}">{{ word.term }}</strong>
+      {% if word.transcription %}<span class="muted">[{{ word.transcription }}]</span>{% endif %}
+      <small class="muted">Нажмите, чтобы увидеть перевод</small>
+    </div>
+    <div class="face back">
+      <strong>{{ word.translation }}</strong>
+      {% with example=word.examples.first %}{% if example %}
+        <p lang="{{ word.dictionary.language.code }}">{{ example.sentence }}</p>
+        <small>{{ example.translation }}</small>
+      {% endif %}{% endwith %}
+    </div>
+  </div>
+</div>

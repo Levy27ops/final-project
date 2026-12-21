@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ dictionary.title }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'words:dictionary_list' %}">← Все словарики</a></p>
+<span class="tag">{{ dictionary.language }}</span>
+<h1>{{ dictionary.title }}</h1>
+<p class="muted">{{ dictionary.description }}</p>
+<div class="actions">
+  <a class="btn" href="{% url 'words:quiz' dictionary.pk %}">Тренироваться</a>
+  <a href="{% url 'words:export_csv' dictionary.pk %}">Скачать CSV</a>
+  {% if user == dictionary.owner %}
+    <a class="btn ghost" href="{% url 'words:word_create' dictionary.pk %}">+ Добавить слово</a>
+    <a href="{% url 'words:import_csv' dictionary.pk %}">Импорт CSV</a>
+    <a href="{% url 'words:dictionary_update' dictionary.pk %}">Изменить</a>
+    <a class="danger" href="{% url 'words:dictionary_delete' dictionary.pk %}">Удалить</a>
+  {% endif %}
+</div>
+<ul class="rows">
+  {% for word in dictionary.words.all %}
+    <li><a href="{{ word.get_absolute_url }}"><strong lang="{{ dictionary.language.code }}">{{ word.term }}</strong><span>{{ word.translation }}</span></a></li>
+  {% empty %}<li class="empty">В этом словарике пока нет слов.</li>{% endfor %}
+</ul>
+{% endblock %}

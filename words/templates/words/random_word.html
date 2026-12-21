@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Случайное слово — Словарик{% endblock %}
+{% block content %}
+<section class="center">
+  <h1>Случайное слово</h1>
+  {% if word %}
+    {% include "words/_flip_card.html" %}
+    <div class="actions">
+      <a class="btn" href="{% url 'words:random_word' %}">Другое слово</a>
+      <button type="button" class="btn ghost speak" data-text="{{ word.term }}" data-lang="{{ word.dictionary.language.code }}">🔊 Произнести</button>
+      <a href="{{ word.get_absolute_url }}">Страница слова →</a>
+    </div>
+  {% else %}
+    <p class="empty">В базе ещё нет слов. <a href="{% url 'words:dictionary_list' %}">Создайте словарик</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

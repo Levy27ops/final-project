@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ word.term }} — Словарик{% endblock %}
+{% block content %}
+<p><a href="{{ word.dictionary.get_absolute_url }}">← {{ word.dictionary }}</a></p>
+<article class="panel">
+  <span class="tag">{{ word.dictionary.language }}</span>
+  <h1 class="term" lang="{{ word.dictionary.language.code }}">{{ word.term }}</h1>
+  {% if word.transcription %}<p class="muted">[{{ word.transcription }}]</p>{% endif %}
+  <p class="translation">{{ word.translation }}</p>
+  <button type="button" class="btn ghost speak" data-text="{{ word.term }}" data-lang="{{ word.dictionary.language.code }}">🔊 Произнести</button>
+
+  <h2>Примеры использования</h2>
+  {% for example in word.examples.all %}
+    <blockquote>
+      <p lang="{{ word.dictionary.language.code }}">{{ example.sentence }}</p>
+      <small class="muted">{{ example.translation }}</small>
+    </blockquote>
+  {% empty %}
+    <p class="muted">Примеров пока нет.</p>
+  {% endfor %}
+
+  {% if user == word.dictionary.owner %}
+    <div class="actions">
+      <a class="btn" href="{% url 'words:word_update' word.pk %}">Изменить и добавить примеры</a>
+      <a class="danger" href="{% url 'words:word_delete' word.pk %}">Удалить</a>
+    </div>
+  {% endif %}
+</article>
+{% endblock %}

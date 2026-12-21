@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Удаление{% endblock %}
+{% block content %}
+<form method="post" class="panel">
+  {% csrf_token %}
+  <h1>Удалить «{{ object }}»?</h1>
+  <p>Это действие нельзя отменить.</p>
+  <div class="actions"><button class="btn red">Удалить</button><a href="{{ object.get_absolute_url }}">Отмена</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Все слова</h1>
+<form class="filters" method="get">
+  <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Слово или перевод" aria-label="Поиск">
+  <select name="lang" aria-label="Язык">
+    <option value="">Все языки</option>
+    {% for language in languages %}
+      <option value="{{ language.pk }}" {% if request.GET.lang == language.pk|stringformat:"s" %}selected{% endif %}>{{ language }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn">Найти</button>
+  {% if request.GET.q or request.GET.lang %}<a href="{% url 'words:word_list' %}">Сбросить</a>{% endif %}
+</form>
+
+<ul class="grid">
+  {% for word in words %}
+    <li>
+      <a class="card" href="{{ word.get_absolute_url }}">
+        <span class="tag">{{ word.dictionary.language }}</span>
+        <strong lang="{{ word.dictionary.language.code }}">{{ word.term }}</strong>
+        <span>{{ word.translation }}</span>
+      </a>
+    </li>
+  {% empty %}
+    <li class="empty">Ничего не найдено. Добавьте слова в один из <a href="{% url 'words:dictionary_list' %}">словариков</a>.</li>
+  {% endfor %}
+</ul>
+
+{% if is_paginated %}
+<div class="pager">
+  {% if page_obj.has_previous %}<a href="{% querystring page=page_obj.previous_page_number %}">← Назад</a>{% endif %}
+  <span>Страница {{ page_obj.number }} из {{ paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="{% querystring page=page_obj.next_page_number %}">Вперёд →</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
